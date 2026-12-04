@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0, 2026-12-04
+
+- Compact message rows and a tighter layout: a lower header, lower toolbars
+  and smaller gaps between the cards, so more messages fit on the screen.
+
 ## 1.1.0, 2026-12-04
 
 - Lucide outline icons in the toolbars, the sidebar and the compose window.
