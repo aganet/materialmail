@@ -2130,116 +2130,72 @@ html.rl-left-panel-disabled .b-folders .b-footer .toggleLeft { --mm-icon: url("i
 	width: 36px;
 }
 
-/* Compact rows */
+/* Row density: tighter than SnappyMail's default, with room to read */
 
 .messageListItem {
-	font-size: 14px;
-	line-height: 18px;
+	font-size: 15px;
+	line-height: 20px;
 }
-.messageListItem > div + div {
-	padding: 4px 12px 4px 0;
+.messageListItem > div + div,
+.sm-msgView-side .messageListItem > div + div,
+.rl-mobile .messageListItem > div + div {
+	padding: 4px 14px 4px 0;
+	row-gap: 0;
 }
 .messageListItem .subjectParent {
-	font-size: 13px;
+	font-size: 14px;
+}
+.sm-msgView-side .messageListItem .subjectParent,
+.rl-mobile .messageListItem .subjectParent {
+	line-height: 20px;
 }
 .messageListItem time {
 	font-size: 12px;
 }
 .messageListItem .sizeParent {
-	font-size: 11px;
+	font-size: 12px;
 }
 .messageListItem .messageCheckbox {
-	font-size: 16px;
-	padding: 0 4px 0 12px;
+	font-size: 17px;
+	padding: 0 8px 0 14px;
 }
 .messageListItem .flagParent {
-	font-size: 16px;
-	margin: 0 8px 0 2px;
-}
-.sm-msgView-side .messageListItem > div + div,
-.rl-mobile .messageListItem > div + div {
-	padding-bottom: 4px;
-	padding-top: 4px;
-}
-.sm-msgView-side .messageListItem .subjectParent,
-.rl-mobile .messageListItem .subjectParent {
-	line-height: 18px;
-}
-
-/* Tight layout: minimal row padding, small gaps between the cards */
-
-.messageListItem {
-	line-height: 17px;
-}
-.messageListItem > div + div,
-.sm-msgView-side .messageListItem > div + div,
-.rl-mobile .messageListItem > div + div {
-	padding: 2px 8px 2px 0;
-}
-.sm-msgView-side .messageListItem .subjectParent,
-.rl-mobile .messageListItem .subjectParent {
-	line-height: 17px;
-}
-.messageListItem .messageCheckbox {
-	padding: 0 2px 0 8px;
+	font-size: 17px;
+	margin: 0 10px 0 4px;
 }
 .messageListItem .attachmentParent,
 .messageListItem time,
 .messageListItem .sizeParent {
-	margin-left: 6px;
+	margin-left: 10px;
 }
-.messageList .b-footer {
-	min-height: 36px;
-}
+
+/* A slightly lower header and smaller gaps between the cards */
+
 @media screen and (min-width: 800px) {
 	[data-admin="0"] #rl-right:not([hidden]) {
-		gap: 8px;
-		padding: 0 8px 8px 0;
+		gap: 12px;
+		padding: 0 12px 12px 0;
 	}
 	:root {
-		--mm-header-h: 56px;
+		--mm-header-h: 60px;
 	}
 	#V-MailMessageList .search-input-wrp {
 		height: 44px;
-		top: 6px;
+		top: 8px;
 	}
 	#V-MailMessageList .inputSearch {
 		height: 44px;
 	}
 	#V-MailMessageList .btn.buttonMoreSearch {
-		top: 8px;
+		top: 10px;
 	}
 	#V-SystemDropDown {
-		padding: 8px 12px;
-	}
-	#V-MailMessageList .btn-toolbar,
-	#V-MailMessageView .top-toolbar {
-		height: 44px;
-		padding-bottom: 2px;
-		padding-top: 2px;
-	}
-	.messageList,
-	#V-MailMessageList.focused .messageList,
-	.messageView {
-		height: calc(100% - 44px);
-	}
-	#V-MailMessageList .checkboxCheckAll {
-		top: 2px;
+		padding: 10px 14px;
 	}
 	#rl-left .b-toolbar {
-		padding: 4px 12px 10px 8px;
+		padding: 6px 12px 14px 8px;
 	}
 	#rl-left .buttonCompose {
-		height: 48px;
+		height: 52px;
 	}
-	.b-folders li a {
-		line-height: 32px;
-	}
-	.b-folders .b-folders-system a[data-unread]::after,
-	.b-folders .b-folders-user a[data-unread]:not(.system)::after {
-		line-height: 32px;
-	}
-}
-.messageListItem .messageCheckbox {
-	padding: 0 6px 0 8px;
 }

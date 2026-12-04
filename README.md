@@ -37,8 +37,8 @@ All screenshots show made-up mail from the local test setup in `dev/`.
 - All three reading layouts (list only, message beside the list, message below
   it) and phone-sized screens.
 - A collapsed sidebar that becomes a narrow icon rail.
-- Compact and readable: tight rows that fit many messages, strong contrast,
-  a blue bar on unread mail.
+- Readable rows: 15px text, strong contrast, a blue bar on unread mail, and
+  rows tight enough to fit many messages without feeling cramped.
 - Modern outline icons (Lucide) in place of SnappyMail's icon font, and a
   sender avatar in the message header.
 - No requests to other servers. The font (Roboto) and the icons are files in

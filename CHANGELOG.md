@@ -1,9 +1,10 @@
 # Changelog
 
-## 1.2.0, 2026-12-04
+## 1.2.1, 2026-12-04
 
-- Compact message rows and a tighter layout: a lower header, lower toolbars
-  and smaller gaps between the cards, so more messages fit on the screen.
+- Row density settled between the two earlier versions: rows tighter than
+  1.1.0, with normal text sizes again. 1.2.0 was too cramped to read.
+- A slightly lower header and smaller gaps between the cards.
 
 ## 1.1.0, 2026-12-04
 
