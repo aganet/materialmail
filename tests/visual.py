@@ -2,7 +2,7 @@
 """Visual regression test against the dev SnappyMail.
 
 Walks through the pages and states below, in light and dark, and compares each
-with its reference image in tests/reference/. Dates are masked: they change
+with its reference image in tests/reference/. Dates show a fixed text: they change
 with the clock.
 
     visual.py            compare, exit 1 on a difference
@@ -26,6 +26,8 @@ PIXEL_TOLERANCE = 24
 MAX_CHANGED = 0.002
 # SnappyMail remembers the sidebar and list sizes the user dragged: pin them
 PIN = ".sm-msgView-side #V-MailMessageList .messageList { width: 35vw !important; } .sm-msgView-bottom #V-MailMessageList .messageList { height: 35vh !important; } #rl-left:not(:has(#V-SettingsMenu:not([hidden]))) { width: 256px !important; } html.rl-left-panel-disabled #rl-left:not(:has(#V-SettingsMenu:not([hidden]))) { width: 72px !important; }"
+
+FIX_DATES = "document.querySelectorAll('time').forEach(t => { t.textContent = '10:30'; })"
 
 
 def login(page):
@@ -82,71 +84,70 @@ def close_compose(page):
 
 
 def desktop(page):
-    """Yield (name, masked locators) with the browser showing that state."""
-    times = [page.locator("time")]
+    """Yield a name with the browser showing that state."""
     page.goto(BASE)
     page.wait_for_selector('input[name="Email"]')
-    yield "login", []
+    yield "login"
     login(page)
 
     settings(page, layout="0", floating=False, collapsed=False)
-    yield "inbox", times
+    yield "inbox"
     page.locator(".messageListItem .checkboxMessage").nth(1).click()
     page.locator(".messageListItem .checkboxMessage").nth(3).click()
     page.locator(".messageListItem").nth(6).hover()
-    yield "inbox-checked", times
+    yield "inbox-checked"
     page.locator(".messageListItem .checkboxMessage").nth(1).click()
     page.locator(".messageListItem .checkboxMessage").nth(3).click()
     page.locator(".messageListItem").nth(2).click()
     page.wait_for_timeout(1200)
-    yield "message", times
+    yield "message"
     page.locator("#V-MailMessageView .buttonClose").click()
     page.wait_for_selector(".messageListItem")
     compose(page)
-    yield "compose", times
+    yield "compose"
     close_compose(page)
     page.locator("#V-MailMessageList .buttonMoreSearch").click()
-    yield "advanced-search", times
+    yield "advanced-search"
     page.keyboard.press("Escape")
     page.locator("#top-system-dropdown-id").click()
-    yield "account-menu", times
+    yield "account-menu"
     page.locator('#V-SystemDropDown [data-i18n="TOP_TOOLBAR/BUTTON_ADD_ACCOUNT"]').click()
-    yield "add-account", times
+    yield "add-account"
     page.keyboard.press("Escape")
 
     settings(page, layout="1", floating=True)
     page.locator(".messageListItem").nth(2).click()
     page.wait_for_timeout(1200)
-    yield "split", times
+    yield "split"
     page.locator("#more-list-dropdown-id").click()
-    yield "split-list-menu", times
+    yield "split-list-menu"
     page.keyboard.press("Escape")
     page.locator("#sort-list-dropdown-id").click()
-    yield "split-sort-menu", times
+    yield "split-sort-menu"
     page.keyboard.press("Escape")
     page.locator("#more-view-dropdown-id").click()
-    yield "split-message-menu", times
+    yield "split-message-menu"
     page.keyboard.press("Escape")
     compose(page)
-    yield "split-compose-small", times
+    yield "split-compose-small"
     close_compose(page)
 
     settings(page, layout="2")
     page.locator(".messageListItem").nth(4).click()
     page.wait_for_timeout(1200)
-    yield "bottom", times
+    yield "bottom"
 
     settings(page, layout="1", collapsed=True)
-    yield "collapsed", times
+    yield "collapsed"
     page.goto(BASE + "#/settings/general")
     page.wait_for_timeout(1500)
-    yield "settings", []
+    yield "settings"
     page.goto(BASE + "#/settings/folders")
     page.wait_for_timeout(1500)
-    yield "settings-folders", []
+    yield "settings-folders"
     page.goto(BASE + "#/settings/themes")
     page.wait_for_timeout(1500)
-    yield "themes", []
+    yield "themes"
     settings(page, layout="1", floating=True, collapsed=False)
 
 
@@ -155,26 +156,26 @@ def narrow(page):
     page.locator(".messageListItem").nth(2).click()
     page.wait_for_timeout(1200)
     page.locator("#more-list-dropdown-id").click()
-    yield "narrow-split-menu", [page.locator("time")]
+    yield "narrow-split-menu"
 
 
 def phone(page):
     login(page)
-    yield "phone-inbox", [page.locator("time")]
+    yield "phone-inbox"
     page.locator(".messageListItem").nth(2).click()
     page.wait_for_timeout(1200)
-    yield "phone-message", [page.locator("time")]
+    yield "phone-message"
 
 
 def admin(page):
     page.goto(BASE + "?admin")
     page.wait_for_selector('input[type="password"]')
-    yield "admin-login", []
+    yield "admin-login"
     page.locator('input[type="text"]').first.fill("admin")
     page.locator('input[type="password"]').first.fill(ADMIN_PASSWORD)
     page.locator(".buttonLogin").click()
     page.wait_for_timeout(2500)
-    yield "admin", []
+    yield "admin"
 
 
 def changed_share(a, b):
@@ -200,13 +201,14 @@ def main():
             for scheme in schemes:
                 ctx = browser.new_context(color_scheme=scheme, **options)
                 page = ctx.new_page()
-                for name, masks in pages(page):
+                for name in pages(page):
                     page.mouse.move(700, 5) if name != "inbox-checked" else None
                     page.wait_for_timeout(700)
                     file = f"{name}-{scheme}.png"
                     count += 1
                     target = (REF if update else OUT) / file
-                    page.screenshot(path=str(target), mask=masks, mask_color="#808080", animations="disabled")
+                    page.evaluate(FIX_DATES)
+                    page.screenshot(path=str(target), animations="disabled")
                     if update:
                         print("reference", file)
                         continue
