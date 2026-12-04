@@ -8,15 +8,15 @@ white inbox card with clear, readable rows.
 It is a theme only. SnappyMail's code is not changed, so its updates keep
 applying.
 
-![Inbox, light](screenshots/inbox-light.png)
+![Mailbox with the message beside the list, light](screenshots/inbox-light.png)
 
-| Dark | Reading a message |
+| Dark | Compose in a small window |
 |---|---|
-| ![Inbox, dark](screenshots/inbox-dark.png) | ![Message](screenshots/message-light.png) |
+| ![Mailbox, dark](screenshots/inbox-dark.png) | ![Compose](screenshots/compose-floating-light.png) |
 
-| Compose in a small window | Message beside the list, dark |
+| Compose, dark | One line per message ("No Split") |
 |---|---|
-| ![Compose](screenshots/compose-floating-light.png) | ![Side layout](screenshots/side-layout-dark.png) |
+| ![Compose, dark](screenshots/compose-floating-dark.png) | ![No Split](screenshots/no-split-light.png) |
 
 | Settings | Login |
 |---|---|
@@ -81,11 +81,14 @@ cache folder (`_data_/_default_/cache`).
 
 ## Settings that fit the theme
 
-Both are SnappyMail's own settings, under Settings, General:
+Both are SnappyMail's own settings, under Settings, General. The main
+screenshots show the setup I use:
 
-- Layout "No Split" shows one line per message over the full width.
-- "Compose in a small window at the bottom right" opens new messages in a
-  small window over the mailbox.
+- Layout "Vertical Split": the message opens beside the list. "No Split" shows
+  one line per message over the full width instead, and "Horizontal Split"
+  puts the message below the list.
+- "Compose in a small window at the bottom right": new messages open in a
+  small window over the mailbox, so the mail you are answering stays visible.
 
 ## Limits
 
