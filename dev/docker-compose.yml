@@ -1,0 +1,29 @@
+# Development only: SnappyMail (the image production runs) with the theme
+# mounted in, and GreenMail, a local test mail server filled with synthetic
+# mail by seed.py. Nothing here talks to a real mail server.
+services:
+  snappymail:
+    image: djmaze/snappymail:v3.2.1@sha256:9e75d8e67862e6c20a250bfbba70b84739a1c9ae0c7e3144a41002376027af81
+    container_name: materialmail-snappymail
+    environment:
+      SECURE_COOKIES: "false"
+    volumes:
+      - snappymail-data:/var/lib/snappymail
+      - ../themes/MaterialMail:/snappymail/themes/MaterialMail:ro
+    ports:
+      - "127.0.0.1:8899:8888"
+    depends_on: [greenmail]
+
+  greenmail:
+    image: greenmail/standalone:2.1.5
+    container_name: materialmail-greenmail
+    environment:
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.all -Dgreenmail.hostname=0.0.0.0
+        -Dgreenmail.users=alex:secret@example.test,work:secret@work.test
+    ports:
+      - "127.0.0.1:3025:3025"
+      - "127.0.0.1:3143:3143"
+
+volumes:
+  snappymail-data:

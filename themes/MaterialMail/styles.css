@@ -1,0 +1,1762 @@
+/* MaterialMail, a Material Design 3 theme for SnappyMail 3.2. CSS only, no external resources. */
+
+/* Fonts */
+
+/* Roboto (variable), SIL Open Font License 1.1, served from the theme folder. */
+@font-face {
+	font-family: "MaterialMail Sans";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url("fonts/roboto-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+	font-family: "MaterialMail Sans";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url("fonts/roboto-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+	font-family: "MaterialMail Sans";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url("fonts/roboto-greek.woff2") format("woff2");
+	unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+}
+@font-face {
+	font-family: "MaterialMail Sans";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url("fonts/roboto-greek-ext.woff2") format("woff2");
+	unicode-range: U+1F00-1FFF;
+}
+@font-face {
+	font-family: "MaterialMail Sans";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url("fonts/roboto-cyrillic.woff2") format("woff2");
+	unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+	font-family: "MaterialMail Sans";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url("fonts/roboto-cyrillic-ext.woff2") format("woff2");
+	unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+/* Tokens */
+
+:root {
+	color-scheme: light dark;
+
+	--mm-bg: light-dark(#f6f8fc, #111418);
+	--mm-surface: light-dark(#ffffff, #1b1e23);
+	--mm-surface-dim: light-dark(#f8fafd, #171a1f);
+	--mm-container: light-dark(#eaf1fb, #282c33);
+	--mm-container-high: light-dark(#e1e8f2, #32373f);
+	--mm-primary: light-dark(#0b57d0, #a8c7fa);
+	--mm-on-primary: light-dark(#ffffff, #062e6f);
+	--mm-text: light-dark(#1b1c1e, #e8eaed);
+	--mm-text-2: light-dark(#3a3d40, #cdd0d3);
+	--mm-text-3: light-dark(#55595e, #a6abb1);
+	--mm-outline: light-dark(#c4c7c5, #5f6368);
+	--mm-divider: light-dark(#dde1e7, #30343b);
+	--mm-compose: light-dark(#c2e7ff, #004a77);
+	--mm-on-compose: light-dark(#001d35, #c2e7ff);
+	--mm-selected: light-dark(#d3e3fd, #2c4263);
+	--mm-on-selected: light-dark(#041e49, #d3e3fd);
+	--mm-row-selected: light-dark(#c2dbff, #334b70);
+	--mm-hover: light-dark(rgba(31, 31, 31, 0.08), rgba(227, 227, 227, 0.08));
+	--mm-star: light-dark(#f4b400, #fdd663);
+	--mm-error: light-dark(#b3261e, #f2b8b5);
+	--mm-on-error: light-dark(#ffffff, #601410);
+	--mm-success: light-dark(#146c2e, #6dd58c);
+	--mm-shadow-clr: light-dark(rgba(60, 64, 67, 0.3), rgba(0, 0, 0, 0.6));
+	--mm-shadow-clr-2: light-dark(rgba(60, 64, 67, 0.15), rgba(0, 0, 0, 0.3));
+	--mm-shadow-1: 0 1px 2px var(--mm-shadow-clr), 0 1px 3px 1px var(--mm-shadow-clr-2);
+	--mm-shadow-2: 0 1px 3px var(--mm-shadow-clr), 0 4px 8px 3px var(--mm-shadow-clr-2);
+	--mm-shadow-3: 0 4px 4px var(--mm-shadow-clr), 0 8px 12px 6px var(--mm-shadow-clr-2);
+
+	--mm-header-h: 64px;
+	--mm-search-left: 272px;
+	--mm-search-w: min(720px, calc(100vw - var(--mm-search-left) - 260px));
+	--mm-radius-card: 16px;
+	--mm-font: "MaterialMail Sans", Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+	/* SnappyMail's own variables */
+	--fontSans: var(--mm-font);
+	--main-color: var(--mm-text);
+	--main-bg-color: var(--mm-bg);
+	--main-bg-image: none;
+	--main-font-size: 15px;
+	--link-color: var(--mm-primary);
+	--border-color: var(--mm-divider);
+	--border-radius: 12px;
+	--hr-color: var(--mm-divider);
+	--panel-bg-clr: var(--mm-surface);
+
+	--warning-clr: light-dark(#5c4300, #ffdf99);
+	--warning-bg-clr: light-dark(#fff0c7, #4a3a00);
+	--warning-border-clr: transparent;
+	--error-clr: light-dark(#8c1d18, #f9dedc);
+	--error-bg-clr: light-dark(#f9dedc, #5c1d1a);
+	--error-border-clr: transparent;
+	--info-clr: light-dark(#062e6f, #d3e3fd);
+	--info-bg-clr: light-dark(#d3e3fd, #2c4263);
+	--info-border-clr: transparent;
+	--clr-red: var(--mm-error);
+	--clr-green: var(--mm-success);
+
+	--loading-color: var(--mm-text);
+	--loading-text-shadow: none;
+
+	--login-color: var(--mm-text);
+	--login-bg-color: var(--mm-surface);
+	--login-box-shadow: none;
+	--login-border: 0;
+	--login-border-radius: 28px;
+	--spinner-color: var(--mm-primary);
+
+	--dropdown-menu-color: var(--mm-text);
+	--dropdown-menu-bg-color: var(--mm-surface);
+	--dropdown-menu-hover-bg-color: var(--mm-hover);
+	--dropdown-menu-hover-color: var(--mm-text);
+	--dropdown-menu-disabled-color: var(--mm-text-3);
+	--dropdown-menu-border-clr: transparent;
+
+	--folders-color: var(--mm-text);
+	--folders-disabled-color: var(--mm-text-3);
+	--folders-selected-color: var(--mm-on-selected);
+	--folders-selected-bg-color: var(--mm-selected);
+	--folders-focused-color: var(--mm-on-selected);
+	--folders-focused-bg-color: var(--mm-selected);
+	--folders-hover-color: var(--mm-text);
+	--folders-hover-bg-color: var(--mm-hover);
+	--folders-drop-color: var(--mm-on-compose);
+	--folders-drop-bg-color: var(--mm-compose);
+	--unread-count-color: inherit;
+	--unread-count-bg-color: transparent;
+
+	--settings-menu-color: var(--mm-text);
+	--settings-menu-selected-color: var(--mm-on-selected);
+	--settings-menu-selected-bg-color: var(--mm-selected);
+	--settings-menu-hover-color: var(--mm-text);
+	--settings-menu-hover-bg-color: var(--mm-hover);
+
+	--message-list-toolbar-bg-color: transparent;
+	--message-header-bg-clr: var(--mm-surface);
+
+	--dialog-clr: var(--mm-text);
+	--dialog-bg-clr: var(--mm-surface);
+	--dialog-border-clr: transparent;
+	--dialog-border-radius: 24px;
+
+	--btn-clr: var(--mm-text-2);
+	--btn-bg-clr: transparent;
+	--btn-border-clr: var(--mm-outline);
+	--btn-border-radius: 20px;
+	--btn-success-clr: var(--mm-on-primary);
+	--btn-success-bg-clr: var(--mm-primary);
+	--btn-danger-clr: var(--mm-on-error);
+	--btn-danger-bg-clr: var(--mm-error);
+	--btn-warning-clr: var(--mm-on-compose);
+	--btn-warning-bg-clr: var(--mm-compose);
+
+	--input-clr: var(--mm-text);
+	--input-bg-clr: var(--mm-surface);
+	--input-border-clr: var(--mm-outline);
+	--input-border-radius: 8px;
+	--input-focus-border-clr: var(--mm-primary);
+
+	--tr-hover-bg-clr: var(--mm-hover);
+	--tr-odd-bg-clr: var(--mm-surface-dim);
+	--tab-active-bg-clr: var(--mm-surface);
+	--tab-hover-border-clr: transparent;
+
+	--smDialogShrink: 32px;
+	--smMainShadow: none;
+}
+
+/* The color scheme the user picked in the account menu (light, system, dark). */
+@media (prefers-color-scheme: dark) {
+	#rl-app:not([data-color-scheme="light"]) {
+		color-scheme: dark;
+	}
+}
+#rl-app[data-color-scheme="dark"] {
+	color-scheme: dark;
+}
+#rl-app[data-color-scheme="light"] {
+	color-scheme: light;
+}
+
+/* Base */
+
+#rl-app {
+	background-color: var(--mm-bg);
+	color: var(--mm-text);
+	font-family: var(--mm-font);
+	font-size: 14px;
+	-webkit-font-smoothing: antialiased;
+}
+
+#rl-app input,
+#rl-app textarea,
+#rl-app select,
+#rl-app button,
+#rl-app .btn {
+	font-family: var(--mm-font);
+}
+
+:focus-visible {
+	outline: 2px solid var(--mm-primary);
+	outline-offset: 2px;
+}
+/* Text fields show focus with their border; menu buttons with their open menu. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.dropdown-toggle:focus-visible {
+	outline: none;
+}
+
+#rl-app ::selection {
+	background-color: var(--mm-selected);
+	color: var(--mm-on-selected);
+}
+
+/* Buttons */
+
+.btn {
+	background-color: transparent;
+	background-image: none;
+	border: 1px solid var(--mm-outline);
+	border-radius: 20px;
+	box-shadow: none;
+	color: var(--mm-primary);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	padding: 7px 16px;
+	text-shadow: none;
+	transition: background-color 0.15s, box-shadow 0.15s;
+}
+.btn:hover,
+.btn:focus {
+	background-color: var(--mm-hover);
+	background-image: none;
+	box-shadow: none;
+	color: var(--mm-primary);
+}
+.btn:active,
+.btn.active {
+	background-color: var(--mm-selected);
+	background-image: none;
+	box-shadow: none;
+}
+.btn.disabled,
+.btn[disabled] {
+	background-image: none;
+	box-shadow: none;
+	opacity: 0.5;
+}
+
+.btn.btn-success,
+.btn.btn-primary {
+	background-color: var(--mm-primary);
+	border-color: transparent;
+	color: var(--mm-on-primary);
+}
+.btn.btn-success:hover,
+.btn.btn-primary:hover,
+.btn.btn-success:focus,
+.btn.btn-primary:focus {
+	background-color: var(--mm-primary);
+	box-shadow: var(--mm-shadow-1);
+	color: var(--mm-on-primary);
+}
+.btn.btn-danger {
+	background-color: var(--mm-error);
+	border-color: transparent;
+	color: var(--mm-on-error);
+}
+.btn.btn-danger:hover {
+	background-color: var(--mm-error);
+	box-shadow: var(--mm-shadow-1);
+	color: var(--mm-on-error);
+}
+.btn.btn-warning {
+	background-color: var(--mm-compose);
+	border-color: transparent;
+	color: var(--mm-on-compose);
+}
+
+.btn-group > .btn,
+.btn-group > .btn:first-child,
+.btn-group > .btn:last-child,
+.btn-group > .btn.single {
+	border-radius: 20px !important;
+}
+.btn-group > .btn + .btn {
+	margin-left: 4px;
+}
+
+/* Inputs */
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="search"],
+input[type="number"],
+input[type="url"],
+input[type="date"],
+textarea,
+select {
+	background-color: var(--mm-surface);
+	border: 1px solid var(--mm-outline);
+	border-radius: 8px;
+	box-shadow: none;
+	color: var(--mm-text);
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+input[type="date"]:focus,
+textarea:focus,
+select:focus {
+	border-color: var(--mm-primary);
+	box-shadow: inset 0 0 0 1px var(--mm-primary);
+}
+::placeholder {
+	color: var(--mm-text-3);
+	opacity: 1;
+}
+
+.e-checkbox {
+	color: var(--mm-text-2);
+}
+
+/* Menus */
+
+.dropdown-menu {
+	background-color: var(--mm-surface);
+	border: 0;
+	border-radius: 12px;
+	box-shadow: var(--mm-shadow-2);
+	color: var(--mm-text);
+	padding: 8px 0;
+}
+.dropdown.show {
+	box-shadow: none;
+}
+.dropdown-menu li > a {
+	color: var(--mm-text);
+	line-height: 36px;
+	padding-bottom: 0;
+	padding-top: 0;
+}
+.dropdown-menu li > a:hover,
+.dropdown-menu li > a:focus {
+	background-color: var(--mm-hover);
+	background-image: none;
+	color: var(--mm-text);
+}
+.dropdown-menu * + .dividerbar {
+	border-top-color: var(--mm-divider);
+	margin-top: 8px;
+	padding-top: 8px;
+}
+.dropdown-menu .disabled > a {
+	color: var(--mm-text-3);
+}
+
+/* Dialogs */
+
+dialog {
+	border: 0;
+	border-radius: 24px;
+	box-shadow: var(--mm-shadow-3);
+	margin-top: 16px;
+}
+dialog::backdrop,
+.dialog-backdrop {
+	background: rgba(0, 0, 0, 0.32);
+}
+dialog > header {
+	border-bottom: 0;
+	padding: 20px 24px 8px;
+}
+dialog > header h3 {
+	font-size: 22px;
+	font-weight: 400;
+	line-height: 28px;
+}
+dialog > header .close {
+	color: var(--mm-text-2);
+	opacity: 1;
+	text-shadow: none;
+}
+dialog .modal-body {
+	padding: 8px 24px 16px;
+}
+dialog > footer {
+	background: none;
+	border-top: 0;
+	padding: 8px 24px 20px;
+}
+dialog > footer .btn + .btn {
+	margin-left: 8px;
+}
+
+.alert {
+	border: 0;
+	border-radius: 12px;
+	text-shadow: none;
+}
+
+/* Login */
+
+#V-Login,
+#V-AdminLogin {
+	max-width: 420px;
+}
+.LoginView .descWrapper {
+	font-size: 28px;
+	font-weight: 400;
+	margin-bottom: 24px;
+}
+.LoginView form {
+	box-shadow: var(--mm-shadow-1);
+	padding: 40px 36px 28px;
+}
+.LoginView form * {
+	color: var(--mm-text);
+}
+.LoginView .controls,
+.LoginView .control-group {
+	margin-bottom: 20px;
+}
+.LoginView input {
+	border: 1px solid var(--mm-outline);
+	border-radius: 8px;
+	font-size: 16px;
+	height: 52px;
+}
+.LoginView input:hover {
+	border-color: var(--mm-text);
+}
+.LoginView input:focus {
+	border-color: var(--mm-primary);
+	box-shadow: inset 0 0 0 1px var(--mm-primary);
+}
+.LoginView .fontastic + input {
+	padding: 0 44px;
+}
+.LoginView .controls > .fontastic:first-child,
+.LoginView .showPassphrase {
+	color: var(--mm-text-2);
+	font-size: 18px;
+	line-height: 52px;
+}
+.LoginView .controls > .fontastic:first-child {
+	left: 16px;
+}
+.LoginView .showPassphrase {
+	right: 16px;
+}
+.LoginView .e-checkbox,
+.LoginView .e-checkbox * {
+	color: var(--mm-text-2);
+}
+.LoginView .btn.buttonLogin {
+	background-color: var(--mm-primary);
+	border: 0;
+	border-radius: 22px;
+	color: var(--mm-on-primary);
+	font-size: 14px;
+	font-weight: 500;
+	height: 44px;
+	letter-spacing: 0.02em;
+	margin-top: 8px;
+	text-transform: none;
+}
+.LoginView .btn.buttonLogin:hover {
+	box-shadow: var(--mm-shadow-1);
+}
+
+/* Desktop shell */
+
+@media screen and (min-width: 800px) {
+
+	/* A header row over the whole page: brand, search, account.
+	   Webmail only: the admin panel keeps its own title bar. */
+	[data-admin="0"] #rl-content:not([hidden]) {
+		box-sizing: border-box;
+		padding-top: var(--mm-header-h);
+	}
+
+	[data-admin="0"] #rl-left::before {
+		background: url("images/logo.svg") 20px 50% / 32px 32px no-repeat;
+		box-sizing: border-box;
+		color: var(--mm-text-2);
+		content: "Mail";
+		font-size: 22px;
+		height: var(--mm-header-h);
+		left: 0;
+		line-height: var(--mm-header-h);
+		padding-left: 64px;
+		pointer-events: none;
+		position: fixed;
+		top: 0;
+		width: 256px;
+	}
+
+	[data-admin="0"] #rl-left {
+		width: 256px;
+	}
+	html:not(.rl-left-panel-disabled) [data-admin="0"] #rl-left {
+		max-width: 400px;
+		min-width: 200px;
+	}
+
+	[data-admin="0"] #rl-right:not([hidden]) {
+		box-sizing: border-box;
+		gap: 16px;
+		padding: 0 16px 16px 0;
+	}
+
+	/* Account menu, top right. */
+	#V-SystemDropDown {
+		padding: 12px 16px;
+	}
+	#top-system-dropdown-id.btn {
+		align-items: center;
+		background-color: transparent;
+		border: 0;
+		border-radius: 20px !important;
+		color: var(--mm-text-2);
+		display: flex;
+		font-weight: 500;
+		gap: 10px;
+		height: 40px;
+		padding: 0 4px 0 14px;
+	}
+	#top-system-dropdown-id.btn:hover {
+		background-color: var(--mm-hover);
+	}
+	#top-system-dropdown-id::after {
+		content: none;
+	}
+	#V-SystemDropDown .accountPlace {
+		border-right: 0;
+		font-weight: 500;
+		margin: 0;
+		padding: 0;
+	}
+	#top-system-dropdown-id > .fontastic {
+		background-color: var(--mm-primary);
+		border-radius: 50%;
+		color: var(--mm-on-primary);
+		font-size: 16px;
+		height: 32px;
+		line-height: 32px;
+		text-align: center;
+		width: 32px;
+	}
+	#V-SystemDropDown .dropdown-menu {
+		border-radius: 16px;
+		margin-top: 8px;
+		min-width: 280px;
+	}
+
+	/* Search, moved up into the header. */
+	#V-MailMessageList .second-toolbar {
+		background: none;
+		border: 0;
+		height: 0;
+		padding: 0;
+	}
+	#V-MailMessageList .search-input-wrp {
+		height: 48px;
+		left: var(--mm-search-left);
+		position: fixed;
+		top: 8px;
+		width: var(--mm-search-w);
+		z-index: 104;
+	}
+	#V-MailMessageList .inputSearch {
+		background: var(--mm-container) url("images/search.svg") 16px 50% / 20px 20px no-repeat;
+		border: 0;
+		border-radius: 24px;
+		box-sizing: border-box;
+		font-size: 16px;
+		height: 48px;
+		margin: 0;
+		padding: 0 56px 0 52px;
+	}
+	#V-MailMessageList .inputSearch:hover {
+		background-color: var(--mm-container-high);
+	}
+	#V-MailMessageList .inputSearch:focus {
+		background-color: var(--mm-surface);
+		box-shadow: var(--mm-shadow-1);
+	}
+	#V-MailMessageList .search-input-wrp .closeSearch {
+		color: var(--mm-text-2);
+		font-size: 22px;
+		line-height: 40px;
+		margin: 0;
+		opacity: 1;
+		right: 52px;
+		top: 4px;
+	}
+	#V-MailMessageList .btn.buttonMoreSearch {
+		border: 0;
+		border-radius: 50%;
+		color: var(--mm-text-2);
+		font-size: 12px;
+		height: 40px;
+		left: calc(var(--mm-search-left) + var(--mm-search-w) - 46px);
+		line-height: 40px;
+		padding: 0;
+		position: fixed;
+		top: 12px;
+		width: 40px;
+		z-index: 105;
+	}
+
+	/* The message list as one white card: toolbar, rows, pager. */
+	#V-MailMessageList {
+		background-color: var(--mm-surface);
+		border-radius: var(--mm-radius-card);
+		overflow: hidden;
+	}
+	#V-MailMessageList .btn-toolbar {
+		align-items: center;
+		box-sizing: border-box;
+		display: flex;
+		gap: 4px;
+		height: 48px;
+		margin: 0;
+		padding: 4px 12px 4px 52px;
+	}
+	#V-MailMessageList .btn-toolbar > * {
+		margin: 0;
+	}
+	#V-MailMessageList .btn-toolbar .btn-group {
+		display: flex;
+		gap: 4px;
+	}
+	#V-MailMessageList .btn-toolbar .btn {
+		border: 0;
+		border-radius: 50% !important;
+		box-sizing: border-box;
+		color: var(--mm-text-2);
+		font-size: 18px;
+		height: 40px;
+		line-height: 40px;
+		margin: 0;
+		min-width: 40px;
+		padding: 0;
+		text-align: center;
+	}
+	#V-MailMessageList .btn-toolbar .btn:hover {
+		background-color: var(--mm-hover);
+		color: var(--mm-text);
+	}
+	#V-MailMessageList .btn-toolbar #sort-list-dropdown-id,
+	#V-MailMessageList .btn-toolbar #no-sort-list {
+		border-radius: 20px !important;
+		font-size: 14px;
+		padding: 0 12px;
+	}
+	#V-MailMessageList .checkboxCheckAll {
+		color: var(--mm-text-2);
+		font-size: 18px;
+		height: 40px;
+		left: 16px;
+		line-height: 40px;
+		margin: 0;
+		position: absolute;
+		text-align: center;
+		top: 4px;
+		width: 24px;
+	}
+
+	.messageList,
+	#V-MailMessageList.focused .messageList {
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		height: calc(100% - 48px);
+	}
+	.messageList .b-content {
+		border-top: 1px solid var(--mm-divider);
+	}
+	.messageList .b-footer {
+		align-items: center;
+		background: none;
+		border-top: 1px solid var(--mm-divider);
+		min-height: 44px;
+		padding: 0 16px;
+	}
+
+	/* Side-by-side reading keeps the list's own width control. */
+	.sm-msgView-side #V-MailMessageList {
+		flex-shrink: 0;
+	}
+}
+
+/* Sidebar */
+
+#rl-left .b-toolbar {
+	padding: 8px 0 16px 8px;
+}
+#rl-left .buttonCompose {
+	align-items: center;
+	background-color: var(--mm-compose);
+	border: 0;
+	border-radius: 16px;
+	box-sizing: border-box;
+	color: var(--mm-on-compose);
+	display: inline-flex;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 12px;
+	height: 56px;
+	max-height: none;
+	max-width: calc(100% - 16px);
+	padding: 0 24px 0 18px;
+	transition: box-shadow 0.2s;
+	width: auto;
+}
+#rl-left .buttonCompose:hover,
+#rl-left .buttonCompose:focus {
+	background-color: var(--mm-compose);
+	box-shadow: var(--mm-shadow-2);
+	color: var(--mm-on-compose);
+}
+#rl-left .buttonCompose i {
+	font-size: 20px;
+}
+#rl-left .buttonCompose.btn-warning {
+	background-color: var(--mm-selected);
+	color: var(--mm-on-selected);
+}
+#rl-left .buttonContacts {
+	border: 0;
+	border-radius: 50%;
+	color: var(--mm-text-2);
+	font-size: 18px;
+	height: 40px;
+	line-height: 40px;
+	margin-left: 8px;
+	padding: 0;
+	vertical-align: top;
+	width: 40px;
+}
+
+.b-folders {
+	padding-right: 0;
+}
+.b-folders .b-toolbar {
+	color: inherit;
+}
+.b-folders .b-content {
+	padding-right: 12px;
+}
+.b-folders li a {
+	border-left: 0;
+	border-radius: 0 16px 16px 0;
+	font-size: 14px;
+	line-height: 32px;
+	padding: 0 48px 0 24px;
+}
+.b-folders .b-folders-system {
+	font-weight: 400;
+}
+.b-folders li a.selectable.selected,
+.focused .b-folders a.focused {
+	font-weight: 600;
+}
+.focused .b-folders a.focused {
+	border-color: transparent;
+}
+.b-folders li a[data-unread] {
+	font-weight: 600;
+}
+.b-folders .b-folders-system a[data-unread]::after,
+.b-folders .b-folders-user a[data-unread]:not(.system)::after {
+	background: none;
+	color: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 32px;
+	margin: 0;
+	padding: 0;
+	right: 16px;
+	text-shadow: none;
+}
+.b-folders hr {
+	border-color: var(--mm-divider);
+	margin: 8px 12px 8px 24px;
+}
+#V-MailFolderList .e-checkbox {
+	margin: 0 0 4px 24px;
+	width: auto;
+}
+#rl-left .search-input-wrp {
+	margin: 0 0 8px 16px;
+	width: calc(100% - 16px);
+}
+.b-folders .flag-icon::after {
+	opacity: 0.7;
+}
+.b-folders .is-flagged .flag-icon::after {
+	color: var(--mm-star);
+}
+.b-folders .b-footer {
+	padding: 8px 12px;
+}
+.b-folders .b-footer .btn {
+	border: 0;
+	border-radius: 50% !important;
+	color: var(--mm-text-2);
+	font-size: 16px;
+	height: 36px;
+	line-height: 36px;
+	padding: 0;
+	width: 36px;
+}
+
+/* Message rows */
+
+.messageListItem {
+	background-color: var(--mm-surface-dim);
+	border-bottom: 1px solid var(--mm-divider);
+	border-left: 0;
+	color: var(--mm-text);
+	font-size: 14px;
+	line-height: 20px;
+}
+.messageListItem.unseen {
+	background-color: var(--mm-surface);
+	border-left-color: transparent;
+}
+.messageListItem:hover {
+	box-shadow: inset 1px 0 0 var(--mm-divider), inset -1px 0 0 var(--mm-divider), var(--mm-shadow-1);
+	z-index: 2;
+}
+.messageListItem.focused {
+	background-color: var(--mm-surface-dim);
+	box-shadow: inset 3px 0 0 var(--mm-primary);
+}
+.messageListItem.unseen.focused {
+	background-color: var(--mm-surface);
+}
+.messageListItem.checked,
+.messageListItem.selected,
+.messageListItem.checked.focused,
+.messageListItem.selected.focused {
+	background-color: var(--mm-row-selected);
+	border-bottom-color: var(--mm-divider);
+}
+.messageListItem .messageCheckbox {
+	align-self: center;
+	color: var(--mm-text-2);
+	font-size: 18px;
+	padding: 0 6px 0 16px;
+}
+.messageListItem > div + div {
+	align-items: center;
+	padding: 10px 16px 10px 0;
+}
+.messageListItem .flagParent {
+	font-size: 18px;
+	margin: 0 12px 0 4px;
+}
+.messageListItem.msgflag-\\flagged .flagParent::after,
+.messageListItem.hasFlaggedSubMessage .flagParent::after {
+	color: var(--mm-star);
+}
+.messageListItem .senderParent {
+	color: var(--mm-text);
+}
+.messageListItem .subjectParent {
+	color: var(--mm-text-2);
+}
+.messageListItem.unseen .senderParent,
+.messageListItem.unseen .subjectParent {
+	color: var(--mm-text);
+	font-weight: 700;
+}
+.messageListItem time,
+.messageListItem .sizeParent {
+	color: var(--mm-text-2);
+	font-size: 12px;
+	margin: 0 0 0 12px;
+	opacity: 1;
+}
+.messageListItem.unseen time {
+	color: var(--mm-text);
+	font-weight: 700;
+}
+.messageListItem .attachmentParent {
+	color: var(--mm-text-2);
+	margin: 0 0 0 12px;
+}
+.messageListItem .threads-len {
+	border-color: var(--mm-outline);
+	border-radius: 10px;
+	color: var(--mm-text-2);
+	margin-left: 8px;
+}
+.messageListItem [data-unseen],
+.messageListItem.unseen [data-unseen] {
+	background-color: var(--mm-selected);
+	border-color: transparent;
+	color: var(--mm-on-selected);
+}
+.messageList .groupLabel {
+	background: var(--mm-surface);
+	color: var(--mm-text-2);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 32px;
+	opacity: 1;
+	padding-left: 16px;
+	text-align: left;
+}
+.messageList .b-content .listEmptyMessage,
+.messageList .b-content .listLoading,
+.messageList .b-content .listDragOver {
+	color: var(--mm-text-3);
+	font-size: 16px;
+}
+
+/* One line per message when the list has the full width. */
+@media screen and (min-width: 800px) {
+	html:not(.sm-msgView-side) .messageListItem .senderParent {
+		flex: 0 0 clamp(140px, 18%, 220px);
+		padding-right: 24px;
+	}
+	html:not(.sm-msgView-side) .messageListItem time {
+		min-width: 96px;
+	}
+}
+
+.e-paginator a {
+	border-radius: 16px;
+	color: var(--mm-text-2);
+	display: inline-block;
+	font-size: 14px;
+	line-height: 32px;
+	min-width: 32px;
+	opacity: 1;
+	padding: 0;
+	text-align: center;
+}
+.e-paginator a:hover {
+	background-color: var(--mm-hover);
+	opacity: 1;
+}
+.e-paginator a.current {
+	background-color: var(--mm-selected);
+	color: var(--mm-on-selected);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Message view */
+
+#V-MailMessageView .top-toolbar {
+	color: inherit;
+}
+.messageView,
+#V-MailMessageView.focused .messageView {
+	border-color: transparent;
+	box-shadow: none;
+}
+.messageView .b-message-view-desc {
+	color: var(--mm-text-3);
+	font-size: 16px;
+}
+.messageView .b-message-view-checked-helper {
+	color: var(--mm-text-3);
+}
+.messageView .messageItemHeader {
+	border-bottom: 0;
+	border-radius: 0;
+	padding: 20px 24px 4px;
+}
+.messageView .messageItemHeader .subjectParent {
+	align-items: center;
+	font-size: 22px;
+	font-weight: 400;
+	line-height: 28px;
+}
+.messageView .messageItemHeader .subject {
+	margin: 0 8px;
+	order: -1;
+}
+.messageView .messageItemHeader .subjectParent .subject {
+	margin-left: 0;
+}
+.messageView .infoParent,
+.messageView .flagParent {
+	color: var(--mm-text-2);
+	font-size: 18px;
+	margin-left: 8px;
+}
+.messageView .flagParent.flagOn {
+	color: var(--mm-star);
+}
+.messageView .messageItemHeader .close {
+	color: var(--mm-text-2);
+	font-size: 24px;
+	margin: 0 0 0 16px !important;
+	opacity: 1;
+	text-shadow: none;
+}
+.messageView .messageItemHeader .informationShort {
+	color: var(--mm-text-2);
+	font-size: 14px;
+	line-height: 24px;
+	margin-right: 96px;
+	margin-top: 8px;
+}
+.messageView .messageItemHeader .informationShort a {
+	color: var(--mm-text-3);
+	text-decoration: none;
+}
+.messageView .message-fixed-button-toolbar {
+	right: 16px;
+	top: 54px;
+}
+.messageView .message-fixed-button-toolbar .btn,
+.messageView .messageTags .btn {
+	border: 0;
+	border-radius: 50% !important;
+	color: var(--mm-text-2);
+	font-size: 18px;
+	height: 36px;
+	line-height: 36px;
+	opacity: 1;
+	padding: 0;
+	width: 36px;
+}
+.messageView .message-fixed-button-toolbar .btn:hover,
+.messageView .messageTags .btn:hover {
+	background-color: var(--mm-hover) !important;
+}
+#messageItem .messageItemHeader {
+	border-bottom: 1px solid var(--mm-divider);
+	color: var(--mm-text-2);
+	font-size: 12px;
+	padding: 0 24px 8px;
+}
+#messageItem .messageItemHeader .informationShort {
+	font-size: 12px;
+	line-height: 20px;
+	margin-top: 0;
+}
+.messageView .messageAssignedTags span {
+	border-color: var(--mm-outline);
+	border-radius: 8px;
+	padding: 2px 8px;
+}
+#messageItem > div[tabindex]:focus,
+#messageItem > div[tabindex]:focus-visible {
+	outline: none;
+}
+#messageItem .bodySubHeader > * {
+	border-bottom-color: var(--mm-divider);
+	padding: 12px 24px;
+}
+#messageItem .b-text-part {
+	box-sizing: border-box;
+	font-size: 14px;
+	line-height: 1.5;
+	padding: 20px 24px;
+}
+#messageItem .b-text-part blockquote {
+	border-left-color: var(--mm-outline);
+}
+#messageItem .loading {
+	color: var(--mm-text-3);
+	font-size: 16px;
+}
+
+@media screen and (min-width: 800px) {
+	/* The open message as a white card with its toolbar inside, like the list. */
+	#V-MailMessageView {
+		background-color: var(--mm-surface);
+		border-radius: var(--mm-radius-card);
+		overflow: hidden;
+		padding-bottom: 0;
+	}
+	#V-MailMessageView .top-toolbar {
+		align-items: center;
+		box-sizing: border-box;
+		display: flex;
+		gap: 4px;
+		height: 48px;
+		margin: 0;
+		padding: 4px 12px;
+	}
+	#V-MailMessageView .top-toolbar > *,
+	#V-MailMessageView .top-toolbar .btn {
+		margin: 0;
+	}
+	#V-MailMessageView .top-toolbar .btn-group {
+		display: flex;
+		gap: 4px;
+	}
+	#V-MailMessageView .top-toolbar .btn {
+		border: 0;
+		border-radius: 50% !important;
+		box-sizing: border-box;
+		color: var(--mm-text-2);
+		font-size: 18px;
+		height: 40px;
+		line-height: 40px;
+		min-width: 40px;
+		padding: 0;
+		text-align: center;
+	}
+	#V-MailMessageView .top-toolbar .btn:hover {
+		background-color: var(--mm-hover);
+		color: var(--mm-text);
+	}
+	#V-MailMessageView .top-toolbar .btn.btn-success {
+		background-color: var(--mm-primary);
+		color: var(--mm-on-primary);
+	}
+	.messageView {
+		border: 0;
+		border-radius: 0;
+		border-top: 1px solid var(--mm-divider);
+		height: calc(100% - 48px);
+	}
+}
+
+/* Compose */
+
+#V-PopupsCompose {
+	border-radius: 16px;
+}
+#V-PopupsCompose > header {
+	align-items: center;
+	background-color: var(--mm-container);
+	color: var(--mm-text);
+	padding: 10px 16px;
+}
+#V-PopupsCompose > header .btn {
+	border-color: var(--mm-outline);
+	color: var(--mm-text-2);
+}
+#V-PopupsCompose > header .btn.btn-success {
+	border-color: transparent;
+	color: var(--mm-on-primary);
+	padding-left: 20px;
+	padding-right: 24px;
+}
+#V-PopupsCompose > header .btn.btn-danger {
+	color: var(--mm-on-error);
+}
+#V-PopupsCompose > header .close,
+#V-PopupsCompose > header .minimize-custom {
+	border-color: var(--mm-text-2);
+	color: var(--mm-text-2);
+	text-shadow: none;
+}
+#V-PopupsCompose > header .saved-text {
+	color: var(--mm-text-3);
+	font-size: 12px;
+}
+#V-PopupsCompose .b-header {
+	background: none;
+	padding: 4px 16px 8px;
+}
+#V-PopupsCompose .b-header td {
+	border-bottom: 1px solid var(--mm-divider);
+	padding: 4px 0;
+}
+#V-PopupsCompose .b-header td:first-child {
+	color: var(--mm-text-2);
+	text-align: left;
+}
+#V-PopupsCompose .b-header input[type="text"],
+#V-PopupsCompose .b-header .emailaddresses {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+#V-PopupsCompose .b-header .btn {
+	border: 0;
+	border-radius: 50% !important;
+	color: var(--mm-text-2);
+	font-size: 18px;
+	height: 36px;
+	line-height: 36px;
+	margin-top: 4px;
+	padding: 0 !important;
+	width: 36px;
+}
+#V-PopupsCompose .tabs > label {
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	color: var(--mm-text-2);
+	font-weight: 500;
+	margin: 0;
+	opacity: 1;
+	padding: 8px;
+}
+#V-PopupsCompose .tabs > [id^="tab"]:checked + label {
+	background: none;
+	border-color: transparent transparent var(--mm-primary);
+	color: var(--mm-primary);
+}
+#V-PopupsCompose .attachmentAreaParent {
+	border-top-color: var(--mm-divider);
+}
+
+.squire-toolbar {
+	border-bottom: 1px solid var(--mm-divider);
+	border-top: 1px solid var(--mm-divider);
+	padding: 4px 12px;
+}
+.squire-toolbar .btn,
+.squire-toolbar button {
+	background: none;
+	border: 0;
+	border-radius: 8px !important;
+	color: var(--mm-text-2);
+	font-size: 14px;
+	height: 32px;
+	line-height: 32px;
+	margin: 0;
+	min-width: 32px;
+	padding: 0 6px;
+}
+.squire-toolbar .btn:hover,
+.squire-toolbar button:hover {
+	background-color: var(--mm-hover);
+}
+.squire-toolbar select {
+	border-color: transparent;
+	border-radius: 8px;
+	color: var(--mm-text-2);
+	height: 32px;
+}
+.squire-toolbar select:hover {
+	background-color: var(--mm-hover);
+}
+.squire-wysiwyg,
+.squire-plain {
+	font-size: 14px;
+	line-height: 1.5;
+	padding: 16px;
+}
+
+/* The small compose window at the bottom right. */
+#V-PopupsCompose.floating {
+	border-radius: 16px 16px 0 0;
+	box-shadow: var(--mm-shadow-3);
+}
+#V-PopupsCompose.floating .floating-bar {
+	background-color: var(--mm-container);
+	color: var(--mm-text);
+	padding: 8px 8px 8px 16px;
+}
+#V-PopupsCompose.floating .floating-bar .floating-title {
+	font-weight: 500;
+}
+#V-PopupsCompose.floating .floating-bar a {
+	border-radius: 50%;
+	color: var(--mm-text-2);
+	line-height: 28px;
+}
+#V-PopupsCompose.floating .floating-bar a:hover {
+	background-color: var(--mm-hover);
+}
+#V-PopupsCompose.floating > header {
+	background: none;
+}
+
+/* Light / system / dark */
+
+.color-scheme-toggle {
+	padding: 8px 16px;
+}
+.color-scheme-toggle div {
+	background-color: var(--mm-container);
+	border-radius: 20px;
+	gap: 0;
+	padding: 4px;
+}
+.color-scheme-toggle button {
+	border: 0;
+	border-radius: 16px;
+	color: var(--mm-text-2);
+	padding: 8px 0;
+}
+.color-scheme-toggle button:hover {
+	background-color: var(--mm-hover);
+	color: var(--mm-text);
+}
+.color-scheme-toggle button.active {
+	background-color: var(--mm-surface);
+	border: 0;
+	box-shadow: var(--mm-shadow-1);
+	color: var(--mm-primary);
+}
+
+/* Address chips */
+
+.emailaddresses {
+	box-shadow: none;
+	font-size: 14px;
+}
+.emailaddresses li[draggable] {
+	background-color: var(--mm-container);
+	border: 0;
+	border-radius: 16px;
+	box-shadow: none;
+	color: var(--mm-text);
+	line-height: 24px;
+	padding: 2px 28px 2px 12px;
+}
+.emailaddresses li.pgp {
+	background-color: light-dark(#c4eed0, #0f5223);
+}
+.emailaddresses li a {
+	right: 8px;
+	top: 3px;
+}
+
+/* Settings */
+
+#V-SettingsMenu nav {
+	padding-right: 12px;
+}
+#V-SettingsMenu nav a {
+	border-radius: 0 16px 16px 0;
+	font-size: 14px;
+	line-height: 36px;
+	max-height: 36px;
+	padding: 0 16px 0 24px;
+}
+#V-SettingsMenu nav a.selected {
+	font-weight: 600;
+}
+#V-SettingsMenu .b-toolbar .btn {
+	border: 0;
+	color: var(--mm-text-2);
+}
+#V-SettingsPane {
+	border: 0;
+	border-radius: var(--mm-radius-card);
+	box-shadow: none;
+	padding: 24px 32px;
+}
+#V-SettingsPane .legend,
+dialog .legend {
+	border-bottom: 0;
+	color: var(--mm-text);
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 28px;
+	margin-bottom: 12px;
+	margin-top: 8px;
+}
+#V-SettingsPane .control-group > label,
+dialog .control-group > label {
+	color: var(--mm-text-2);
+}
+#V-SettingsPane table.table th,
+#V-SettingsPane .list-table th {
+	color: var(--mm-text-2);
+	font-weight: 500;
+}
+
+@media screen and (min-width: 800px) {
+	#V-SettingsPane {
+		height: calc(100% - 16px);
+		margin: 0 16px 16px 0;
+	}
+	#V-SettingsPane .btn-toolbar {
+		display: none;
+	}
+}
+.squire-wysiwyg:focus,
+.squire-wysiwyg:focus-visible,
+.squire-plain:focus-visible {
+	outline: none;
+}
+
+/* Phones */
+
+@media screen and (max-width: 799px) {
+	#V-MailMessageList .btn-toolbar,
+	#V-MailMessageView .top-toolbar {
+		align-items: center;
+		display: flex;
+		gap: 4px;
+		padding: 8px 64px 8px 8px;
+	}
+	#V-MailMessageList .btn-toolbar > *,
+	#V-MailMessageView .top-toolbar > *,
+	#V-MailMessageList .btn-toolbar .btn,
+	#V-MailMessageView .top-toolbar .btn {
+		margin: 0;
+	}
+	#V-MailMessageList .btn-toolbar .btn-group,
+	#V-MailMessageView .top-toolbar .btn-group {
+		display: flex;
+		gap: 4px;
+	}
+	#V-MailMessageList .btn-toolbar .btn,
+	#V-MailMessageView .top-toolbar .btn {
+		border: 0;
+		border-radius: 50% !important;
+		box-sizing: border-box;
+		color: var(--mm-text-2);
+		font-size: 18px;
+		height: 40px;
+		line-height: 40px;
+		min-width: 40px;
+		padding: 0;
+		text-align: center;
+	}
+	#V-MailMessageList .btn-toolbar .btn.buttonCompose {
+		background-color: var(--mm-compose);
+		border-radius: 14px !important;
+		color: var(--mm-on-compose);
+		min-width: 48px;
+	}
+	#V-MailMessageList .btn-toolbar #sort-list-dropdown-id,
+	#V-MailMessageList .btn-toolbar #no-sort-list {
+		border-radius: 20px !important;
+		font-size: 14px;
+		padding: 0 10px;
+	}
+
+	#V-SystemDropDown {
+		padding: 8px;
+	}
+	#top-system-dropdown-id.btn {
+		background-color: var(--mm-primary);
+		border: 0;
+		border-radius: 50% !important;
+		color: var(--mm-on-primary);
+		height: 40px;
+		line-height: 40px;
+		padding: 0;
+		width: 40px;
+	}
+	#top-system-dropdown-id::after {
+		content: none;
+	}
+
+	.messageList,
+	#V-MailMessageList.focused .messageList {
+		border: 0;
+		border-radius: 16px 16px 0 0;
+		box-shadow: none;
+	}
+	.messageList .second-toolbar {
+		align-items: center;
+		background: none;
+		border-bottom: 1px solid var(--mm-divider);
+		gap: 8px;
+		padding: 8px 12px;
+	}
+	.messageList .checkboxCheckAll {
+		color: var(--mm-text-2);
+		font-size: 18px;
+		margin: 0 4px 0 6px;
+	}
+	.messageList .inputSearch {
+		background: var(--mm-container) url("images/search.svg") 12px 50% / 18px 18px no-repeat;
+		border: 0;
+		border-radius: 20px;
+		box-sizing: border-box;
+		font-size: 16px;
+		height: 40px;
+		margin: 0;
+		padding: 0 16px 0 40px;
+	}
+	.messageList .btn.buttonMoreSearch {
+		border: 0;
+		border-radius: 50%;
+		color: var(--mm-text-2);
+		height: 40px;
+		line-height: 40px;
+		padding: 0;
+		width: 40px;
+	}
+	.messageList .b-footer {
+		background: none;
+		border-top: 1px solid var(--mm-divider);
+	}
+	.messageListItem .messageCheckbox {
+		padding: 0 4px 0 12px;
+	}
+	.messageListItem > div + div {
+		padding: 10px 12px 10px 0;
+	}
+
+	.messageView,
+	#V-MailMessageView.focused .messageView {
+		border: 0;
+		border-radius: 16px 16px 0 0;
+	}
+
+	#rl-left {
+		background-color: var(--mm-bg);
+		border-right: 0;
+		box-shadow: var(--mm-shadow-3);
+		width: min(80vw, 320px);
+	}
+}
+
+/* Admin panel */
+
+[data-admin="1"] #rl-left nav {
+	padding-right: 12px;
+}
+[data-admin="1"] #rl-left nav a {
+	border-radius: 0 20px 20px 0;
+	font-size: 14px;
+	line-height: 32px;
+	padding: 4px 16px 4px 24px;
+}
+[data-admin="1"] #rl-left nav a.selected {
+	font-weight: 600;
+}
+#V-AdminPane {
+	border: 0;
+	border-radius: var(--mm-radius-card);
+	box-shadow: none;
+	padding: 24px 32px;
+}
+#V-AdminPane > .b-toolbar {
+	align-items: center;
+	gap: 4px;
+	padding: 8px 16px;
+	text-shadow: none;
+}
+#V-AdminPane > .b-toolbar h4 {
+	color: var(--mm-text-2);
+	font-size: 18px;
+	font-weight: 400;
+	margin: 0 8px;
+}
+#V-AdminPane > .b-toolbar .btn {
+	border: 0;
+	border-radius: 50% !important;
+	color: var(--mm-text-2);
+	height: 36px;
+	line-height: 36px;
+	padding: 0;
+	width: 36px;
+}
+#V-AdminPane > .b-toolbar .btn.active {
+	background-color: var(--mm-selected);
+	color: var(--mm-on-selected);
+}
+#V-AdminPane .legend {
+	border-bottom: 0;
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 28px;
+	margin-bottom: 12px;
+}
+
+/* Theme picker */
+
+#V-Settings-Themes figure {
+	border: 2px solid transparent;
+	border-radius: 16px;
+	padding: 8px 8px 10px;
+}
+#V-Settings-Themes figure:hover {
+	background-color: var(--mm-hover);
+	border-color: transparent;
+}
+#V-Settings-Themes figure.selected {
+	background-color: var(--mm-selected);
+	border-color: var(--mm-primary);
+	color: var(--mm-on-selected);
+}
+#V-Settings-Themes figure img {
+	border-radius: 10px;
+}
+
+/* Collapsed sidebar */
+
+@media screen and (min-width: 800px) {
+	/* A narrow rail: compose and the main folders as icons. */
+	html.rl-left-panel-disabled [data-admin="0"] #rl-left {
+		width: 72px !important;
+	}
+	html.rl-left-panel-disabled #rl-left .b-toolbar {
+		padding: 8px 0 16px 8px;
+	}
+	html.rl-left-panel-disabled #rl-left .buttonCompose {
+		justify-content: center;
+		padding: 0;
+		width: 56px;
+	}
+	html.rl-left-panel-disabled #rl-left .b-folders .b-content {
+		opacity: 1;
+		overflow: hidden;
+		padding-right: 0;
+	}
+	html.rl-left-panel-disabled .b-folders .b-folders-user,
+	html.rl-left-panel-disabled .b-folders hr,
+	html.rl-left-panel-disabled #V-MailFolderList .e-checkbox,
+	html.rl-left-panel-disabled #rl-left .search-input-wrp,
+	html.rl-left-panel-disabled .b-folders .flag-icon {
+		display: none;
+	}
+	html.rl-left-panel-disabled .b-folders .b-folders-system a {
+		border-radius: 16px;
+		font-size: 0;
+		height: 40px;
+		line-height: 40px;
+		margin: 0 8px 4px;
+		padding: 0;
+		text-align: center;
+		width: 56px;
+	}
+	html.rl-left-panel-disabled .b-folders .b-folders-system a::before {
+		font-size: 18px;
+		margin: 0;
+	}
+	html.rl-left-panel-disabled .b-folders .b-folders-system a[data-unread]::after {
+		background-color: var(--mm-primary);
+		border-radius: 8px;
+		color: var(--mm-on-primary);
+		font-size: 10px;
+		line-height: 16px;
+		min-width: 16px;
+		padding: 0 4px;
+		right: 4px;
+		top: 2px;
+	}
+	html.rl-left-panel-disabled .b-folders .b-footer {
+		padding: 8px 18px;
+	}
+
+	/* The settings menu has no icons, so it always stays open. */
+	html.rl-left-panel-disabled [data-admin="0"] #rl-left:has(#V-SettingsMenu:not([hidden])) {
+		width: 256px !important;
+	}
+	#V-SettingsMenu .toggleLeft {
+		display: none;
+	}
+}
+
+/* Readability: larger text, stronger contrast, roomier rows */
+
+#rl-app {
+	font-size: 15px;
+}
+.b-folders li a {
+	font-size: 15px;
+	line-height: 36px;
+}
+.b-folders .b-folders-system a[data-unread]::after,
+.b-folders .b-folders-user a[data-unread]:not(.system)::after {
+	font-size: 13px;
+	line-height: 36px;
+}
+.messageListItem {
+	font-size: 15px;
+	line-height: 22px;
+}
+.messageListItem .senderParent,
+.messageListItem .subjectParent {
+	color: var(--mm-text);
+}
+.messageListItem time {
+	color: var(--mm-text-2);
+	font-size: 13px;
+}
+.messageListItem .sizeParent {
+	color: var(--mm-text-3);
+	font-size: 12px;
+}
+.messageListItem.unseen {
+	box-shadow: inset 3px 0 0 var(--mm-primary);
+}
+.messageListItem.unseen:hover {
+	box-shadow: inset 3px 0 0 var(--mm-primary), var(--mm-shadow-1);
+}
+.sm-msgView-side .messageListItem > div + div,
+.rl-mobile .messageListItem > div + div {
+	padding-bottom: 12px;
+	padding-top: 12px;
+	row-gap: 2px;
+}
+.sm-msgView-side .messageListItem .subjectParent,
+.rl-mobile .messageListItem .subjectParent {
+	line-height: 22px;
+}
+#messageItem .b-text-part {
+	font-size: 15px;
+	line-height: 1.6;
+}
+.messageView .messageItemHeader .informationShort {
+	font-size: 15px;
+}
+#messageItem .messageItemHeader,
+#messageItem .messageItemHeader .informationShort {
+	font-size: 13px;
+}
+.dropdown-menu li > a {
+	font-size: 15px;
+}
+
+/* Compose and contacts side by side, both fully visible */
+
+#rl-left .b-toolbar {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	padding: 8px 12px 16px 8px;
+}
+#rl-left .buttonCompose {
+	flex: 0 1 auto;
+	max-width: none;
+	min-width: 0;
+}
+#rl-left .buttonCompose .buttonComposeText {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+#rl-left .buttonContacts {
+	flex: 0 0 40px;
+	margin-left: 0;
+}
+#rl-left .buttonContacts:hover {
+	background-color: var(--mm-hover);
+}
