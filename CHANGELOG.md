@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.2, 2026-12-04
+
+- The stylesheet is consolidated: one rule per element with its final values,
+  grouped by area. No visual change.
+- The visual test covers 45 pictures (layouts, menus, compose, settings, the
+  admin panel, a narrow window, phones) and pins the list size SnappyMail
+  remembers.
+
 ## 1.2.1, 2026-12-04
 
 - Row density settled between the two earlier versions: rows tighter than
