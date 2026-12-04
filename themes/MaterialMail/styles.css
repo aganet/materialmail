@@ -1857,3 +1857,275 @@ dialog {
 .messageView .messageItemHeader .informationShort .from {
 	overflow-wrap: anywhere;
 }
+
+/* Icons: Lucide outlines (ISC license, images/icons) in place of the icon font */
+
+#V-MailMessageList .btn-toolbar .btn,
+#V-MailMessageView .top-toolbar .btn,
+.messageView .message-fixed-button-toolbar .btn,
+.messageView .messageTags .btn,
+.b-folders .b-footer .btn,
+#rl-left .buttonContacts,
+#V-PopupsCompose .b-header .btn {
+	align-items: center;
+	display: inline-flex;
+	justify-content: center;
+}
+
+[data-i18n="[title]GLOBAL/TO_ARCHIVE"].btn,
+[data-i18n="[title]GLOBAL/TO_SPAM"].btn,
+[data-i18n="[title]GLOBAL/DELETE"].btn,
+[data-i18n="[title]GLOBAL/MOVE_TO"].btn i.fontastic,
+#more-list-dropdown-id,
+#sort-list-dropdown-id,
+#more-view-dropdown-id,
+#tags-dropdown-id,
+#V-MailMessageView .top-toolbar .buttonClose,
+#V-MailMessageView .top-toolbar .buttonEdit,
+#V-MailMessageView .top-toolbar .buttonUp,
+#V-MailMessageView .top-toolbar .buttonDown,
+.messageView .buttonReply,
+.messageView .buttonReplyAll,
+.messageView .infoParent,
+.messageView .messageItemHeader .subjectParent .close,
+#rl-left .buttonContacts,
+.b-folders .b-footer [data-i18n="[title]SETTINGS_LABELS/FOLDERS"],
+#V-PopupsCompose .button-save i.fontastic:not(.icon-spinner),
+#V-PopupsCompose .button-delete,
+#composeUploadButton {
+	font-size: 0 !important;
+}
+
+[data-i18n="[title]GLOBAL/TO_ARCHIVE"].btn::before,
+[data-i18n="[title]GLOBAL/TO_SPAM"].btn::before,
+[data-i18n="[title]GLOBAL/DELETE"].btn::before,
+[data-i18n="[title]GLOBAL/MOVE_TO"].btn i.fontastic::before,
+[data-i18n="[title]GLOBAL/MOVE_TO"].btn i.icon-copy::before,
+[data-i18n="[title]GLOBAL/NOT_SPAM"].btn i::before,
+[data-i18n="[title]MESSAGE_LIST/BUTTON_RELOAD"] i::before,
+#more-list-dropdown-id::before,
+#sort-list-dropdown-id::before,
+#more-view-dropdown-id::before,
+#tags-dropdown-id::before,
+#V-MailMessageView .top-toolbar .buttonClose::before,
+#V-MailMessageView .top-toolbar .buttonEdit::before,
+#V-MailMessageView .top-toolbar .buttonUp::before,
+#V-MailMessageView .top-toolbar .buttonDown::before,
+.messageView .buttonReply::before,
+.messageView .buttonReplyAll::before,
+.messageView .infoParent::before,
+.messageView .messageItemHeader .subjectParent .close::before,
+.buttonCompose i.icon-paper-plane::before,
+#rl-left .buttonContacts::before,
+.b-folders .b-footer .toggleLeft::before,
+.b-folders .b-footer .icon-folder-add::before,
+.b-folders .b-footer [data-i18n="[title]SETTINGS_LABELS/FOLDERS"]::before,
+#V-PopupsCompose > header i.icon-paper-plane::before,
+#V-PopupsCompose .button-save i.fontastic:not(.icon-spinner)::before,
+#V-PopupsCompose .button-delete::before,
+#composeUploadButton::before {
+	background-color: currentColor;
+	content: "";
+	display: inline-block;
+	flex: 0 0 auto;
+	height: 20px;
+	-webkit-mask: var(--mm-icon) center / contain no-repeat;
+	mask: var(--mm-icon) center / contain no-repeat;
+	vertical-align: middle;
+	width: 20px;
+}
+
+[data-i18n="[title]GLOBAL/TO_ARCHIVE"].btn { --mm-icon: url("images/icons/archive.svg"); }
+[data-i18n="[title]GLOBAL/TO_SPAM"].btn { --mm-icon: url("images/icons/octagon-alert.svg"); }
+[data-i18n="[title]GLOBAL/DELETE"].btn { --mm-icon: url("images/icons/trash-2.svg"); }
+[data-i18n="[title]GLOBAL/MOVE_TO"].btn i.fontastic { --mm-icon: url("images/icons/folder-input.svg"); }
+[data-i18n="[title]GLOBAL/MOVE_TO"].btn i.icon-copy { --mm-icon: url("images/icons/copy.svg"); }
+[data-i18n="[title]GLOBAL/NOT_SPAM"].btn i { --mm-icon: url("images/icons/circle-check.svg"); }
+[data-i18n="[title]MESSAGE_LIST/BUTTON_RELOAD"] i { --mm-icon: url("images/icons/refresh-cw.svg"); }
+#more-list-dropdown-id,
+#more-view-dropdown-id { --mm-icon: url("images/icons/ellipsis-vertical.svg"); }
+#sort-list-dropdown-id { --mm-icon: url("images/icons/arrow-up-down.svg"); }
+#tags-dropdown-id { --mm-icon: url("images/icons/tag.svg"); }
+#V-MailMessageView .top-toolbar .buttonClose,
+.messageView .messageItemHeader .subjectParent .close { --mm-icon: url("images/icons/x.svg"); }
+#V-MailMessageView .top-toolbar .buttonEdit { --mm-icon: url("images/icons/pencil.svg"); }
+#V-MailMessageView .top-toolbar .buttonUp { --mm-icon: url("images/icons/chevron-left.svg"); }
+#V-MailMessageView .top-toolbar .buttonDown { --mm-icon: url("images/icons/chevron-right.svg"); }
+.messageView .buttonReply { --mm-icon: url("images/icons/reply.svg"); }
+.messageView .buttonReplyAll { --mm-icon: url("images/icons/reply-all.svg"); }
+.messageView .infoParent { --mm-icon: url("images/icons/info.svg"); }
+.buttonCompose i.icon-paper-plane { --mm-icon: url("images/icons/square-pen.svg"); }
+#rl-left .buttonContacts { --mm-icon: url("images/icons/contact-round.svg"); }
+.b-folders .b-footer .toggleLeft { --mm-icon: url("images/icons/panel-left-close.svg"); }
+html.rl-left-panel-disabled .b-folders .b-footer .toggleLeft { --mm-icon: url("images/icons/panel-left-open.svg"); }
+.b-folders .b-footer .icon-folder-add { --mm-icon: url("images/icons/folder-plus.svg"); }
+.b-folders .b-footer [data-i18n="[title]SETTINGS_LABELS/FOLDERS"] { --mm-icon: url("images/icons/settings.svg"); }
+#V-PopupsCompose > header i.icon-paper-plane { --mm-icon: url("images/icons/send.svg"); }
+#V-PopupsCompose .button-save i.fontastic { --mm-icon: url("images/icons/save.svg"); }
+#V-PopupsCompose .button-delete { --mm-icon: url("images/icons/trash-2.svg"); }
+#composeUploadButton { --mm-icon: url("images/icons/paperclip.svg"); }
+
+#V-PopupsCompose > header i.icon-paper-plane::before {
+	height: 16px;
+	width: 16px;
+}
+.messageView .infoParent,
+.messageView .messageItemHeader .subjectParent .close {
+	align-items: center;
+	border-radius: 50%;
+	display: inline-flex;
+	height: 36px;
+	justify-content: center;
+	opacity: 1;
+	width: 36px;
+}
+.messageView .infoParent:hover,
+.messageView .messageItemHeader .subjectParent .close:hover {
+	background-color: var(--mm-hover);
+}
+
+/* Compose button: the whole label, always */
+
+#rl-left .b-toolbar {
+	flex-wrap: wrap;
+}
+#rl-left .buttonCompose {
+	flex: 0 0 auto;
+	gap: 10px;
+	padding: 0 20px 0 16px;
+	white-space: nowrap;
+}
+#rl-left .buttonCompose .buttonComposeText {
+	overflow: visible;
+}
+
+/* Message header: sender avatar and more room */
+
+.messageView .messageItemHeader {
+	padding: 28px 32px 8px;
+}
+.messageView .messageItemHeader .subjectParent {
+	margin-bottom: 20px;
+}
+.messageView .b-message > .messageItemHeader .informationShort {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 6px;
+	margin-top: 0;
+	min-height: 40px;
+	padding-left: 56px;
+	position: relative;
+}
+.messageView .b-message > .messageItemHeader .informationShort::before {
+	background: url("images/avatar.svg") center / contain no-repeat;
+	content: "";
+	height: 40px;
+	left: 0;
+	position: absolute;
+	top: 0;
+	width: 40px;
+}
+.messageView .b-message > .messageItemHeader .informationShort .from {
+	color: var(--mm-text);
+	font-weight: 500;
+}
+.messageView .message-fixed-button-toolbar {
+	right: 24px;
+	top: 78px;
+}
+#messageItem .messageItemHeader {
+	padding: 0 32px 16px 88px;
+}
+#messageItem .b-text-part {
+	padding: 24px 32px;
+}
+#messageItem .bodySubHeader > * {
+	padding: 12px 32px;
+}
+@media screen and (max-width: 799px) {
+	.messageView .messageItemHeader {
+		padding: 20px 16px 8px;
+	}
+	.messageView .message-fixed-button-toolbar {
+		right: 8px;
+		top: 70px;
+	}
+	#messageItem .messageItemHeader {
+		padding: 0 16px 12px 72px;
+	}
+	#messageItem .b-text-part {
+		padding: 16px;
+	}
+}
+
+/* Denser message list */
+
+.messageListItem {
+	line-height: 20px;
+}
+.messageListItem > div + div {
+	padding: 6px 16px 6px 0;
+}
+.messageListItem .subjectParent {
+	font-size: 14px;
+}
+.sm-msgView-side .messageListItem > div + div,
+.rl-mobile .messageListItem > div + div {
+	padding-bottom: 6px;
+	padding-top: 6px;
+	row-gap: 0;
+}
+.sm-msgView-side .messageListItem .subjectParent,
+.rl-mobile .messageListItem .subjectParent {
+	line-height: 20px;
+}
+.sm-msgView-side .messageListItem .messageCheckbox,
+.rl-mobile .messageListItem .messageCheckbox {
+	padding-top: 0;
+}
+
+/* Reload: the icon alone, turning while the list loads (no ring behind it) */
+[data-i18n="[title]MESSAGE_LIST/BUTTON_RELOAD"] i.icon-spinner,
+.list-loading [data-i18n="[title]MESSAGE_LIST/BUTTON_RELOAD"] i.icon-spinner.not-animated {
+	align-items: center;
+	border: 0;
+	border-radius: 0;
+	display: inline-flex;
+	height: 20px;
+	justify-content: center;
+	margin: 0;
+	width: 20px;
+}
+
+/* Compose window header */
+#V-PopupsCompose > header [data-i18n="[title]GLOBAL/CONTACTS"],
+#V-PopupsCompose > header .dropdown-toggle,
+#V-PopupsCompose > header .close {
+	font-size: 0 !important;
+}
+#V-PopupsCompose > header [data-i18n="[title]GLOBAL/CONTACTS"]::before,
+#V-PopupsCompose > header .dropdown-toggle::before,
+#V-PopupsCompose > header .close::before {
+	background-color: currentColor;
+	content: "";
+	display: inline-block;
+	height: 20px;
+	-webkit-mask: var(--mm-icon) center / contain no-repeat;
+	mask: var(--mm-icon) center / contain no-repeat;
+	vertical-align: middle;
+	width: 20px;
+}
+#V-PopupsCompose > header [data-i18n="[title]GLOBAL/CONTACTS"] { --mm-icon: url("images/icons/contact-round.svg"); }
+#V-PopupsCompose > header .dropdown-toggle { --mm-icon: url("images/icons/ellipsis-vertical.svg"); }
+#V-PopupsCompose > header .close { --mm-icon: url("images/icons/x.svg"); }
+#V-PopupsCompose > header .close {
+	align-items: center;
+	border: 0;
+	display: inline-flex;
+	height: 36px;
+	justify-content: center;
+	line-height: 36px;
+	margin-left: 4px;
+	width: 36px;
+}

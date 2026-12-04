@@ -38,8 +38,10 @@ All screenshots show made-up mail from the local test setup in `dev/`.
   it) and phone-sized screens.
 - A collapsed sidebar that becomes a narrow icon rail.
 - Readable by default: 15px text, strong contrast, a blue bar on unread mail.
-- No requests to other servers. The font (Roboto) and the two icons are files
-  in the theme folder. No scripts, no tracking.
+- Modern outline icons (Lucide) in place of SnappyMail's icon font, and a
+  sender avatar in the message header.
+- No requests to other servers. The font (Roboto) and the icons are files in
+  the theme folder. No scripts, no tracking.
 
 ## Requirements
 
@@ -61,7 +63,7 @@ SnappyMail's installation root, next to its `index.php` (not inside
     MaterialMail/
       styles.css
       fonts/
-      images/
+      images/        (with icons/)
 ```
 
 With the Docker image (`djmaze/snappymail`), mount it:
@@ -124,9 +126,13 @@ The theme only overrides selectors that exist in SnappyMail's own styles
 
 ## License
 
-The theme is under the MIT license (see `LICENSE`). The bundled Roboto font is
-under the SIL Open Font License 1.1 (see
-`themes/MaterialMail/fonts/LICENSE-Roboto.txt`).
+The theme is under the MIT license (see `LICENSE`). Two bundled parts keep
+their own licenses:
+
+- Roboto, the font: SIL Open Font License 1.1
+  (`themes/MaterialMail/fonts/LICENSE-Roboto.txt`).
+- Lucide, the icons: ISC license
+  (`themes/MaterialMail/images/icons/LICENSE-Lucide.txt`).
 
 This is an independent project, not affiliated with SnappyMail. Material Design
 is a design system published by Google; the theme follows its guidelines and

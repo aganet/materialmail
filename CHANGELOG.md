@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0, 2026-12-04
+
+- Lucide outline icons in the toolbars, the sidebar and the compose window.
+- A sender avatar and more room in the message header.
+- A denser message list.
+- The compose button always shows its whole label.
+- A tinted page with bordered cards and banded toolbars, 15px text, stronger
+  contrast and a blue bar on unread mail.
+- Menus of the list toolbar are no longer clipped by the list card.
+
 ## 1.0.0, 2026-12-04
 
 First release, for SnappyMail 3.2.
